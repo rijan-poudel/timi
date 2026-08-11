@@ -50,8 +50,8 @@ const PROVIDER_CONFIGS: Record<Provider, ProviderConfig> = {
     parseResponse: (response) => response.candidates[0].content.parts[0].text,
   },
   openrouter: {
-    name: 'OpenRouter',
-    baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    name: 'UnoRouter',
+    baseUrl: 'https://api.unorouter.com/v1/chat/completions',
     models: [
       'openai/gpt-4',
       'openai/gpt-4-turbo',
@@ -63,7 +63,7 @@ const PROVIDER_CONFIGS: Record<Provider, ProviderConfig> = {
       'google/gemini-pro-vision',
       'meta-llama/llama-3.1-405b-instruct',
       'meta-llama/llama-3.1-70b-instruct',
-      'meta-llama/llama-3.1-8b-instruct',
+      'meta-llama/llama-3.1-8b-instruct:free',
       'mistralai/mistral-large',
       'mistralai/mistral-medium',
       'mistralai/mixtral-8x7b-instruct',

@@ -1,17 +1,15 @@
-name: Deploy Timi to GitHub Pages
+# The automatic Pages deployment is maintained in nextjs.yml.
+# This optional manual check builds without publishing a deployment.
+name: Manual Pages build check
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "manual-pages-build"
   cancel-in-progress: false
 
 jobs:
@@ -24,7 +22,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
           cache: 'npm'
           
       - name: Install dependencies
@@ -33,21 +31,5 @@ jobs:
       - name: Build application
         run: npm run build
         
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-        
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v2
-        with:
-          path: ./out
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v2
+      - name: Verify static export
+        run: test -f out/index.html

@@ -1,3 +1,5 @@
+'use client'
+
 import { ChatInterface } from '@/components/chat/chat-interface'
 import { useSettingsStore } from '@/store/settings-store'
 import { useEffect } from 'react'

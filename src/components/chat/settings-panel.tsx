@@ -30,13 +30,19 @@ export function SettingsPanel({
     anthropic: false,
     google: false,
     openrouter: false,
+    mistral: false,
+    qwen: false,
+    grok: false,
   })
 
-  const [tempApiKeys, setTempApiKeys] = useState(() => ({
+  const [tempApiKeys, setTempApiKeys] = useState<Record<Provider, string>>(() => ({
     openai: apiKeys?.openai || '',
     anthropic: apiKeys?.anthropic || '',
     google: apiKeys?.google || '',
     openrouter: apiKeys?.openrouter || '',
+    mistral: apiKeys?.mistral || '',
+    qwen: apiKeys?.qwen || '',
+    grok: apiKeys?.grok || '',
   }))
 
   // Update tempApiKeys when apiKeys prop changes
@@ -46,6 +52,9 @@ export function SettingsPanel({
       anthropic: apiKeys?.anthropic || '',
       google: apiKeys?.google || '',
       openrouter: apiKeys?.openrouter || '',
+      mistral: apiKeys?.mistral || '',
+      qwen: apiKeys?.qwen || '',
+      grok: apiKeys?.grok || '',
     })
   }, [apiKeys])
 
